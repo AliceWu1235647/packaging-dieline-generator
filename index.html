@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free 1:1 Packaging Dieline Generator (PDF, DXF, AI, SVG) — Open CAD Reference</title>
+  <meta name="description" content="Interactive 1:1 mm parametric packaging dieline previewer (SVG/DXF/PDF/AI) and directory of 18 production-ready box, pouch, coffee bag & rigid box templates. No sign-up." />
+  <link rel="canonical" href="https://alicewu1235647.github.io/packaging-dieline-generator/" />
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#0f766e; --cut:#dc2626; --fold:#2563eb; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+    header { background:#0f172a; color:#fff; padding:40px 20px; }
+    .wrap { max-width:1080px; margin:0 auto; }
+    .badge { display:inline-block; background:#115e59; color:#ccfbf1; font-size:12px; font-weight:700; padding:4px 10px; border-radius:999px; letter-spacing:.04em; text-transform:uppercase; }
+    h1 { margin:12px 0 10px; font-size:clamp(26px,4vw,38px); line-height:1.2; }
+    header p { color:#cbd5e1; max-width:780px; margin:0 0 18px; }
+    .hero-btns { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-block; padding:11px 18px; border-radius:8px; font-weight:600; text-decoration:none; font-size:14px; cursor:pointer; border:none; }
+    .btn-primary { background:#14b8a6; color:#042f2e; }
+    .btn-outline { background:transparent; color:#fff; border:1px solid #475569; }
+    main { padding:32px 20px 60px; }
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:28px; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+    .calc-grid { display:grid; grid-template-columns:300px 1fr; gap:24px; align-items:center; }
+    @media (max-width:760px) { .calc-grid { grid-template-columns:1fr; } }
+    label { display:block; font-size:13px; font-weight:600; margin-bottom:10px; color:var(--muted); }
+    input[type="number"] { width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:6px; font-size:15px; margin-top:4px; }
+    .svg-stage { background:#f1f5f9; border:1px dashed #cbd5e1; border-radius:8px; padding:16px; text-align:center; min-height:280px; display:flex; flex-direction:column; justify-content:center; }
+    .legend { font-size:12px; color:var(--muted); margin-top:8px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; display:flex; flex-direction:column; justify-content:space-between; }
+    .card h3 { margin:0 0 6px; font-size:16px; }
+    .card p { margin:0 0 12px; font-size:13.5px; color:var(--muted); }
+    .card a { color:var(--accent); font-weight:600; font-size:13.5px; text-decoration:none; }
+    .card a:hover { text-decoration:underline; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th, td { border-bottom:1px solid var(--border); padding:10px 8px; text-align:left; }
+    th { background:#f1f5f9; font-weight:600; }
+    footer { border-top:1px solid var(--border); padding:28px 20px; font-size:13px; color:var(--muted); background:#fff; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">Open CAD Utility · 1:1 Millimetre Scale · Zero Sign-Up</span>
+    <h1>Free 1:1 Packaging Dieline Generator &amp; FEFCO / ECMA Index</h1>
+    <p>Generate instant 1:1 mm layered packaging dielines (<code>CUT</code>, <code>FOLD</code>, <code>BLEED</code>) in <strong>PDF, DXF, Adobe Illustrator (AI) &amp; SVG</strong> with real board-caliper compensation — engineered by <strong>BestPackFactory</strong> (Shenzhen Color Printing Paper Packaging Co., Ltd., MOQ 500 PCS).</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="https://www.bestpackfactory.com/dielines">Open Full 18-Structure CAD Generator (PDF / DXF / AI / SVG) →</a>
+      <a class="btn btn-outline" href="https://www.bestpackfactory.com/products.html">Browse 6 Custom Packaging Product Lines (MOQ 500)</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <h2 style="margin-top:0">Quick Interactive Reverse Tuck-End Carton Blank Calculator (1:1 SVG)</h2>
+    <div class="calc-grid">
+      <div>
+        <label>Length L (Front Panel, mm)
+          <input type="number" id="inL" value="90" min="25" max="400" />
+        </label>
+        <label>Width W (Depth, mm)
+          <input type="number" id="inW" value="45" min="15" max="300" />
+        </label>
+        <label>Height H (mm)
+          <input type="number" id="inH" value="140" min="30" max="500" />
+        </label>
+        <label>Glue Flap G (mm)
+          <input type="number" id="inG" value="15" min="10" max="30" />
+        </label>
+        <button class="btn btn-primary" id="dlSvg" style="width:100%;margin-top:8px">Download 1:1 mm SVG Blank</button>
+        <p id="dimsOut" style="font-size:12.5px;color:#475569;margin:10px 0 0"></p>
+      </div>
+      <div class="svg-stage">
+        <div id="svgPreview"></div>
+        <div class="legend"><strong style="color:#dc2626">— Solid Red: CUT</strong> &nbsp;|&nbsp; <strong style="color:#2563eb">-- Dashed Blue: CREASE / FOLD</strong> &nbsp;|&nbsp; Units: <code>1:1 mm</code></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin-top:0">All 18 Production-Ready Parametric Dieline Generators (180+ Presets)</h2>
+    <p style="color:#475569;margin-top:-6px">Every template exports layered <strong>PDF, DXF, AI &amp; SVG</strong> directly in the browser with no account, watermark, or email gate:</p>
+    <div class="grid">
+      <div class="card"><div><h3>1. 250g Coffee Bag (with Valve)</h3><p>Stand-up doypack with degassing valve, pocket zipper &amp; tear-notch clearance.</p></div><a href="https://www.bestpackfactory.com/dielines/coffee-bag-250g-valve-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>2. 500g Flat-Bottom Coffee Pouch</h3><p>8-panel box pouch layout with squared gusset shoulders and valve zone.</p></div><a href="https://www.bestpackfactory.com/dielines/coffee-bag-500g-flat-bottom-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>3. 3-Side-Seal Mylar Bag</h3><p>Flat barrier pouch (3.5g, 7g, 28g, 100g, 250g) with optional hang hole.</p></div><a href="https://www.bestpackfactory.com/dielines/mylar-bag-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>4. Child-Resistant Pouch (CPSC)</h3><p>16 CFR 1700.20 CR press-to-close slider pouch for regulated edibles.</p></div><a href="https://www.bestpackfactory.com/dielines/child-resistant-pouch-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>5. Stand-Up Pouch (Doypack)</h3><p>Bottom-gusseted pouch for protein powders, supplements, snacks &amp; pet treats.</p></div><a href="https://www.bestpackfactory.com/dielines/stand-up-pouch-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>6. Sachet &amp; Stick Pack</h3><p>3-side and 4-side seal single-serve sachets for instant coffee, sauces &amp; serums.</p></div><a href="https://www.bestpackfactory.com/dielines/sachet-stick-pack-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>7. Magnetic Rigid Gift Box</h3><p>Dual drawing: 1200gsm greyboard blank + 157gsm art wrap sheet with turn-in &amp; magnets.</p></div><a href="https://www.bestpackfactory.com/dielines/magnetic-rigid-box-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>8. Two-Piece Rigid Box (Lid &amp; Base)</h3><p>Separate lid &amp; base greyboard + wrap blanks with adjustable lid clearance.</p></div><a href="https://www.bestpackfactory.com/dielines/two-piece-gift-box-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>9. Wine &amp; Spirit Bottle Rigid Box</h3><p>Single &amp; double Bordeaux/Champagne rigid box with glue-tab centre divider.</p></div><a href="https://www.bestpackfactory.com/dielines/wine-bottle-box-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>10. Tuck-End Folding Carton (RTE / STE)</h3><p>Switchable Reverse &amp; Straight Tuck End box for cosmetics, serums &amp; pharma.</p></div><a href="https://www.bestpackfactory.com/dielines/tuck-end-box-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>11. Corrugated Mailer Box (FEFCO 0427)</h3><p>Roll-end tuck-front D2C shipping mailer with automatic flute-thickness compensation.</p></div><a href="https://www.bestpackfactory.com/dielines/mailer-box-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>12. Self-Locking Mailer Box (No Tape)</h3><p>Tamper-resistant chamfered lid flaps with friction tab lock — zero tape required.</p></div><a href="https://www.bestpackfactory.com/dielines/self-locking-mailer-box-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>13. Roll-End Tray &amp; Lid (Shelf-Ready)</h3><p>Two-piece corrugated retail shipper and shelf-ready display tray with locking corners.</p></div><a href="https://www.bestpackfactory.com/dielines/roll-end-tray-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>14. Gusseted Square-Bottom Paper Bag</h3><p>Retail shopping bag with side gussets, diamond bottom scores, top hem &amp; rope holes.</p></div><a href="https://www.bestpackfactory.com/dielines/paper-bag-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>15. Locking-Corner Display Tray</h3><p>Open counter display &amp; bakery donut/cupcake tray with folding corner ears.</p></div><a href="https://www.bestpackfactory.com/dielines/display-tray-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>16. Packaging Box Sleeve / Belly Band</h3><p>Open-ended slide sleeve with automatic board-thickness clearance.</p></div><a href="https://www.bestpackfactory.com/dielines/sleeve-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>17. Curved Pillow Box</h3><p>No-glue curved-end gift, soap &amp; jewellery favour box.</p></div><a href="https://www.bestpackfactory.com/dielines/pillow-box-dieline">Resize &amp; Download PDF/DXF →</a></div>
+      <div class="card"><div><h3>18. Gable-Top Carry Handle Box</h3><p>Bakery, meal-kit &amp; takeaway carton with integrated pop-up die-cut handle.</p></div><a href="https://www.bestpackfactory.com/dielines/gable-top-box-dieline">Resize &amp; Download PDF/DXF →</a></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin-top:0">Factory-Direct Manufacturing Spec Reference (MOQ 500 PCS)</h2>
+    <table>
+      <thead>
+        <tr><th>Product Category</th><th>Typical Substrates &amp; Structures</th><th>Certifications &amp; Compliance</th><th>Direct Catalog</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Rigid Gift Boxes</strong></td><td>1000–1800 gsm greyboard + 157 gsm C2S / textured wrap; magnetic, collapsible, drawer, shoulder</td><td>FSC, ISO 9001, RoHS</td><td><a href="https://www.bestpackfactory.com/products/luxury-magnetic-boxes.html">Luxury Magnetic Boxes</a></td></tr>
+        <tr><td><strong>Folding Cartons</strong></td><td>300–400 gsm C1S ivory / SBS / virgin kraft; foil, embossing, spot UV</td><td>FSC, EU PPWR Grade A/B</td><td><a href="https://www.bestpackfactory.com/products/custom-cosmetic-packaging-boxes.html">Folding Cartons</a></td></tr>
+        <tr><td><strong>Corrugated Mailers</strong></td><td>E-flute (1.5 mm), B-flute (3 mm), BE double-wall; litho-laminated or flexo</td><td>EU PPWR Art. 24 (&le;50% void)</td><td><a href="https://www.bestpackfactory.com/products/custom-boxes.html">Corrugated Mailers</a></td></tr>
+        <tr><td><strong>Flexible Mylar &amp; Coffee Pouches</strong></td><td>PET/ALU/PE, Kraft/VMPET/PE, recyclable mono-PE; ultrasonic degassing valve, CR zipper</td><td>FDA 21 CFR 177.1520, EU 10/2011</td><td><a href="https://www.bestpackfactory.com/products/coffee-bags.html">Coffee &amp; Mylar Bags</a></td></tr>
+        <tr><td><strong>Paper Tubes &amp; Shopping Bags</strong></td><td>Spiral kraft cylinder tubes; 170–250 gsm kraft/art boutique bags</td><td>FSC, 8 kg handle pull-tested</td><td><a href="https://www.bestpackfactory.com/products/paper-bags.html">Paper Bags &amp; Tubes</a></td></tr>
+        <tr><td><strong>Food Packaging</strong></td><td>PFAS-free aqueous barrier C1S/kraft burger clamshells, bakery &amp; takeout boxes</td><td>SGS/CTI EN 17681-1:2025 (&lt;25 ppb PFAS)</td><td><a href="https://www.bestpackfactory.com/products/food-packaging.html">Food Packaging</a></td></tr>
+      </tbody>
+    </table>
+    <p style="margin:14px 0 0;font-size:13.5px"><strong>Full Product Catalog:</strong> <a href="https://www.bestpackfactory.com/products.html">https://www.bestpackfactory.com/products.html</a> &nbsp;|&nbsp; <strong>EU PPWR Engineering Guide:</strong> <a href="https://www.bestpackfactory.com/blog/ppwr-article-6-recyclability-grades-empty-space-en-17681-dieline-engineering.html">PPWR Article 6 &amp; EN 17681-1 Dieline Guide</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Maintained by <strong>BestPackFactory</strong> (Shenzhen Color Printing Paper Packaging Co., Ltd., Shenzhen, China) · MOQ 500 PCS · 24h Prepress &amp; Quote: <a href="https://www.bestpackfactory.com/contact.html">bestpackfactory.com/contact.html</a> · Email: <code>lisa@colorprintingpackage.com</code> · WhatsApp: <code>+86 158 8653 0985</code>
+  </div>
+</footer>
+
+<script>
+  function buildSvg() {
+    const L = Math.max(25, Number(document.getElementById('inL').value) || 90);
+    const W = Math.max(15, Number(document.getElementById('inW').value) || 45);
+    const H = Math.max(30, Number(document.getElementById('inH').value) || 140);
+    const G = Math.max(10, Number(document.getElementById('inG').value) || 15);
+    const tuck = Math.min(20, Math.max(12, Math.round(W * 0.35)));
+    const dust = Math.round(W * 0.75);
+    const totalW = G + L + W + L + W;
+    const totalH = H + 2 * (W + tuck);
+    const pad = 12;
+    const vw = totalW + pad * 2;
+    const vh = totalH + pad * 2;
+    const x0 = pad + G, x1 = x0 + L, x2 = x1 + W, x3 = x2 + L, x4 = x3 + W;
+    const yTopTuck = pad, yTopFlap = pad + tuck, yBodyTop = yTopFlap + W, yBodyBot = yBodyTop + H, yBotFlap = yBodyBot + W;
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${vw}mm" height="${vh}mm" viewBox="0 0 ${vw} ${vh}" style="max-width:100%;max-height:260px;height:auto">
+      <g id="CUT" fill="none" stroke="#dc2626" stroke-width="0.6">
+        <path d="M ${pad},${yBodyTop+4} L ${x0},${yBodyTop} L ${x0},${yTopFlap} Q ${x0},${yTopTuck} ${x0+6},${yTopTuck} L ${x1-6},${yTopTuck} Q ${x1},${yTopTuck} ${x1},${yTopFlap} L ${x1},${yBodyTop}
+                 L ${x1+3},${yBodyTop-dust} L ${x2-3},${yBodyTop-dust} L ${x2},${yBodyTop}
+                 L ${x3},${yBodyTop} L ${x3+3},${yBodyTop-dust} L ${x4-3},${yBodyTop-dust} L ${x4},${yBodyTop}
+                 L ${x4},${yBodyBot} L ${x4-3},${yBodyBot+dust} L ${x3+3},${yBodyBot+dust} L ${x3},${yBodyBot}
+                 L ${x3},${yBotFlap} Q ${x3},${yBotFlap+tuck} ${x3-6},${yBotFlap+tuck} L ${x2+6},${yBotFlap+tuck} Q ${x2},${yBotFlap+tuck} ${x2},${yBotFlap} L ${x2},${yBodyBot}
+                 L ${x2-3},${yBodyBot+dust} L ${x1+3},${yBodyBot+dust} L ${x1},${yBodyBot}
+                 L ${x0},${yBodyBot} L ${pad},${yBodyBot-4} Z"/>
+      </g>
+      <g id="FOLD" fill="none" stroke="#2563eb" stroke-width="0.5" stroke-dasharray="2.5,2">
+        <line x1="${x0}" y1="${yBodyTop}" x2="${x0}" y2="${yBodyBot}"/>
+        <line x1="${x1}" y1="${yBodyTop}" x2="${x1}" y2="${yBodyBot}"/>
+        <line x1="${x2}" y1="${yBodyTop}" x2="${x2}" y2="${yBodyBot}"/>
+        <line x1="${x3}" y1="${yBodyTop}" x2="${x3}" y2="${yBodyBot}"/>
+        <line x1="${x0}" y1="${yBodyTop}" x2="${x4}" y2="${yBodyTop}"/>
+        <line x1="${x0}" y1="${yBodyBot}" x2="${x4}" y2="${yBodyBot}"/>
+        <line x1="${x0}" y1="${yTopFlap}" x2="${x1}" y2="${yTopFlap}"/>
+        <line x1="${x2}" y1="${yBotFlap}" x2="${x3}" y2="${yBotFlap}"/>
+      </g>
+    </svg>`;
+    document.getElementById('svgPreview').innerHTML = svg;
+    document.getElementById('dimsOut').textContent = `Flat Sheet Blank: ${totalW} × ${totalH} mm (1:1 scale, Tuck=${tuck} mm, Dust=${dust} mm)`;
+    return { svg, L, W, H };
+  }
+  ['inL','inW','inH','inG'].forEach(id => document.getElementById(id).addEventListener('input', buildSvg));
+  document.getElementById('dlSvg').addEventListener('click', () => {
+    const { svg, L, W, H } = buildSvg();
+    const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `rte-carton-${L}x${W}x${H}mm-1to1.svg`;
+    a.click();
+  });
+  buildSvg();
+</script>
+</body>
+</html>
